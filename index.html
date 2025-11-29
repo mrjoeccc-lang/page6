@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>나는 사람들에게 어떻게 기억되는지 테스트</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<!-- Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #ffe6ef;
+        font-family: 'Gowun Dodum', sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+    }
+    .loader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #ffd4e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+    }
+    .loader i {
+        font-size: 60px;
+        color: #ff3e85;
+        animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1);} 
+        50% { transform: scale(1.2);} 
+        100% { transform: scale(1);} 
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(255, 138, 170, 0.3);
+        text-align: center;
+        display: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bg-heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff8fb7;
+        opacity: 0.4;
+        bottom: -20px;
+        border-radius: 50%;
+        animation: floatUp 6s infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1);}
+        100% { transform: translateY(-600px) scale(0.2); opacity: 0;}
+    }
+
+    h1 {
+        font-size: 26px;
+        color: #ff3e85;
+        margin-bottom: 10px;
+    }
+
+    .visitor-count {
+        margin-top: 6px;
+        color: #ff6ba3;
+        font-size: 14px;
+    }
+
+    .question {
+        margin-top: 25px;
+        color: #ff6ba3;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .option {
+        background: #ffe3ee;
+        padding: 14px;
+        margin-top: 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 17px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .option:hover {
+        background: #ffbcd7;
+        transform: scale(1.02);
+    }
+
+    .result {
+        display: none;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .result-icon {
+        font-size: 50px;
+        color: #ff3e85;
+        margin-bottom: 10px;
+    }
+
+    .character-img {
+        width: 180px;
+        margin: 10px auto;
+        display: block;
+    }
+
+    .restart {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #ff3e85;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    .share-box {
+        margin-top: 15px;
+    }
+    .share-btn {
+        margin: 5px;
+        background: #ff8fb7;
+        padding: 10px 15px;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    .ad-section {
+        margin-top: 18px;
+        text-align: center;
+    }
+
+    .ad-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <i class="ri-heart-pulse-fill"></i>
+    <p>로딩중...</p>
+</div>
+
+<div class="container" id="mainBox">
+
+    <div class="bg-heart" style="left:10%; animation-delay:0s;"></div>
+    <div class="bg-heart" style="left:50%; animation-delay:1s;"></div>
+    <div class="bg-heart" style="left:80%; animation-delay:2s;"></div>
+
+    <h1><i class="ri-empathize-fill"></i> 나는 사람들에게 어떻게 기억되는지 테스트</h1>
+    <p style="color:#ff8eb4;">사람들이 나를 떠올릴 때 가장 먼저 생각나는 이미지는?</p>
+
+    <div class="visitor-count" id="visitorCount">총 방문자: 로딩중...</div>
+
+    <div id="quiz"></div>
+
+    <div class="result" id="result">
+        <i class="result-icon ri-sparkling-fill"></i>
+        <img id="charImg" class="character-img" src="" alt="캐릭터 이미지" />
+        <h2 id="resultTitle"></h2>
+        <p id="resultDesc"></p>
+
+        <div class="share-box">
+            <div class="share-btn" onclick="copyLink()">링크 복사</div>
+        </div>
+
+        <button class="restart" onclick="location.reload()">다시 테스트</button>
+    </div>
+
+    <div class="ad-section" id="adSection" aria-hidden="false">
+        <iframe class="coupang-iframe" src="https://coupa.ng/ckRD48" width="120" height="240" frameborder="0" scrolling="no"></iframe>
+        <div class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있습니다.</div>
+    </div>
+
+</div>
+
+<script>
+/* 로더 */
+setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("mainBox").style.display = "block";
+}, 800);
+
+/* 방문자 수 */
+(function(){
+    try {
+        let v = localStorage.getItem("memory_test_visit");
+        if(!v) v = 0;
+        v = parseInt(v) + 1;
+        localStorage.setItem("memory_test_visit", v);
+        document.getElementById("visitorCount").innerText = `총 방문자: ${v}명`;
+    } catch(e) {
+        document.getElementById("visitorCount").innerText = "총 방문자: -";
+    }
+})();
+
+/* 문제 — 나는 사람들에게 어떻게 기억되는가 */
+const questions = [
+    {
+        q:"1. 사람들이 처음 나를 보면?",
+        options:[
+            {text:"편안하고 다가가기 쉬운 느낌이라고 함", type:"A"},
+            {text:"멋있거나 차분해서 조금 어려워 보인다고 함", type:"B"}
+        ]
+    },
+    {
+        q:"2. 감정 표현 스타일은?",
+        options:[
+            {text:"웃음 많고 분위기를 밝게 만드는 편", type:"A"},
+            {text:"조용히 듣고 관찰하는 편", type:"C"}
+        ]
+    },
+    {
+        q:"3. 모임에서 나는?",
+        options:[
+            {text:"중심에서 흐름을 잘 이끄는 편", type:"D"},
+            {text:"한두 명과 깊게 대화하는 편", type:"C"}
+        ]
+    },
+    {
+        q:"4. 친해진 사람들이 하는 말은?",
+        options:[
+            {text:"네가 있어서 분위기 부드러워진다고 함", type:"A"},
+            {text:"생각보다 깊고 진지하다고 함", type:"C"}
+        ]
+    },
+    {
+        q:"5. 오랜만에 연락한 친구가 하는 반응은?",
+        options:[
+            {text:"‘너 생각나서 연락했어’라고 함", type:"A"},
+            {text:"‘요즘 뭐하고 지내?’라고 조용히 연락 옴", type:"B"}
+        ]
+    }
+];
+
+/* 결과 4유형 */
+const results = {
+    A:{
+        title:"🌸 따뜻한 기억형",
+        desc:"너는 사람들에게 ‘편안함’과 ‘따뜻함’으로 기억되는 타입. 함께한 순간이 부드럽고 좋은 기운으로 남아 오래 떠올려지는 존재.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f60a.png"
+    },
+    B:{
+        title:"✨ 인상 강렬형",
+        desc:"첫인상 자체가 카리스마 있고 존재감이 강해서, 시간이 지나도 ‘멋있었던 사람’으로 기억되는 이미지가 강함.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2728.png"
+    },
+    C:{
+        title:"🌙 조용한 깊이형",
+        desc:"내성적이지만 깊고 진지한 느낌을 남기는 사람. 시간이 지나도 여운처럼 떠오르는 담백한 인상을 주는 편.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f319.png"
+    },
+    D:{
+        title:"🔥 분위기 리더형",
+        desc:"모임을 이끌거나 중심에 서는 카리스마가 있어 사람들은 너를 ‘분위기를 바꿔버리는 사람’으로 기억함.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f525.png"
+    }
+};
+
+let score={A:0,B:0,C:0,D:0};
+let qIndex=0;
+
+function renderQuiz(){
+    if(qIndex>=questions.length) return showResult();
+
+    const q = questions[qIndex];
+    let html = `<div class='question'><i class='ri-heart-line'></i> ${q.q}</div>`;
+
+    q.options.forEach(opt=>{
+        html += `<div class='option' onclick="selectOption('${opt.type}')">${opt.text}</div>`;
+    });
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function selectOption(type){
+    if(score[type]!==undefined) score[type]++;
+    qIndex++;
+    renderQuiz();
+}
+
+function showResult(){
+    document.getElementById("quiz").style.display = "none";
+
+    let topType = Object.keys(score).reduce((a,b)=> score[a]>=score[b]?a:b);
+
+    document.getElementById("resultTitle").innerText = results[topType].title;
+    document.getElementById("resultDesc").innerText = results[topType].desc;
+    document.getElementById("charImg").src = results[topType].img;
+
+    document.getElementById("result").style.display = "block";
+}
+
+function copyLink(){
+    navigator.clipboard.writeText(location.href)
+        .then(()=> alert("링크 복사 완료!"))
+        .catch(()=> alert("복사 실패"));
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
